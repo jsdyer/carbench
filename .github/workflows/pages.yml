@@ -27,6 +27,7 @@ jobs:
       - name: Test the application
         run: |
           node --check web/app.mjs
+          node --check web/us/app.mjs
           node --test tests/*.test.mjs
       - name: Test the builder
         run: python3 -m unittest discover -s tests -v
@@ -34,14 +35,22 @@ jobs:
         id: refresh
         if: github.event_name != 'pull_request' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || hashFiles('web/data/index.json') == '')
         run: python3 scripts/refresh.py
+      - name: Refresh U.S. ratings
+        id: american
+        if: github.event_name != 'pull_request'
+        run: |
+          if ! python3 scripts/us.py; then
+            echo "::warning::FuelEconomy.gov refresh failed. Keeping the last validated U.S. ratings."
+            test -s web/us/ratings.json
+          fi
       - name: Save validated ratings
-        if: steps.refresh.outcome == 'success'
+        if: steps.refresh.outcome == 'success' || steps.american.outcome == 'success'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add web/data/
+          git add web/data/ web/us/ratings.json
           if ! git diff --cached --quiet; then
-            git commit -m "Refresh validated NRCan vehicle ratings"
+            git commit -m "Refresh validated vehicle ratings"
             git push
           fi
       - name: Build the static application

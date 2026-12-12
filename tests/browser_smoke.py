@@ -50,6 +50,23 @@ def main():
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
                 assert not errors, errors
+                page.locator('nav.tabs a[href="./us/"]').click()
+                page.locator('#winner').wait_for()
+                assert 'L/100 km' in page.locator('#pair').inner_text()
+                page.locator('#examples button').nth(1).click()
+                assert 'kWh/100 km' in page.locator('#pair').inner_text()
+                page.locator('#query').fill('Honda')
+                page.locator('#year').select_option('1984')
+                page.locator('#set-a').click()
+                assert '1984 Honda' in page.locator('#pair').inner_text()
+                page.locator('#km').fill('0')
+                assert 'Equal' in page.locator('#winner').inner_text()
+                assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+                page.screenshot(path=str(screenshots / 'us-mobile.png'), full_page=True)
+                page.route('https://api.nhtsa.gov/**',lambda r:r.fulfill(json={'Count':0,'results':[]},headers={'Access-Control-Allow-Origin':'*'}))
+                page.locator('#lookup').click()
+                page.wait_for_function("() => document.getElementById('feedback').textContent.includes('No matches')")
+                assert not errors, errors
                 # Exercise the direct search landing page in a fresh browser context.
                 case_page = browser.new_page(viewport={'width': 390, 'height': 844})
                 case_page.route('https://**/*', lambda route: route.abort())

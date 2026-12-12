@@ -1,14 +1,19 @@
 {
   "id": "carbench",
   "title": "Car Bench",
-  "description": "Compare Canadian vehicle fuel and electricity costs with NRCan ratings and your driving assumptions.",
+  "description": "Compare vehicle costs with Canadian or U.S. ratings, convert MPG to L/100 km and check U.S. recalls by model.",
   "category": "money",
   "tags": [
     "cars",
     "fuel",
     "electric vehicles",
     "Canada",
-    "costs"
+    "costs",
+    "EPA",
+    "United States",
+    "MPG",
+    "NHTSA",
+    "recalls"
   ],
   "icon": "route",
   "url": "/carbench/",
@@ -16,8 +21,8 @@
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "snapshot",
-    "detail": "NRCan fuel and battery-electric vehicle ratings, combined with visitor-entered driving and price assumptions.",
-    "cadence": "Monthly"
+    "mode": "mixed",
+    "detail": "NRCan and FuelEconomy.gov ratings with local price assumptions. Optional U.S. recall lookups use NHTSA.",
+    "cadence": "Monthly ratings checks, recalls on request"
   }
 }

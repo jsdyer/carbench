@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare US car ratings in litres and Canadian dollars · Car Bench · CoolCode</title>
+<meta name="description" content="Search U.S. model years, convert EPA MPG and electric ratings into metric units, compare annual energy costs and look up recall campaigns.">
+<link rel="canonical" href="https://coolcode.ca/carbench/us/">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="compare.css">
+<script defer src="/assets/tool-layout.js" referrerpolicy="no-referrer"></script>
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to comparison</a>
+<header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="https://github.com/jsdyer/carbench">Source &amp; method</a></header>
+<nav class="tabs" aria-label="Ratings"><a href="../">Canadian ratings</a><a href="./" aria-current="page">U.S. ratings</a></nav>
+<main id="main">
+<p class="eyebrow">Car Bench · U.S. model years</p>
+<h1>What would it cost to drive here?</h1>
+<p>Put two U.S. vehicles on the same annual drive. Compare their EPA ratings in metric units with your own Canadian prices.</p>
+<p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
+<p id="source" role="status">Opening the saved U.S. catalogue…</p>
+<div hidden id="desk">
+<div class="actions" id="examples"></div>
+<div class="grid">
+<section class="panel" id="picks">
+  <h2>Find a vehicle</h2>
+  <label>Make, model, engine, fuel or ID<input type="search" id="query" placeholder="Try Prius, Mustang or Model 3"></label>
+  <label>Model year<select id="year"><option value="">All years</option></select></label>
+  <p id="matches" role="status"></p>
+  <select id="list" size="5" aria-label="Matching vehicles"></select>
+  <button class="secondary" id="more">Show more matches</button>
+  <p id="variant"></p>
+  <div class="actions"><button id="set-a">Use as A</button><button id="set-b">Use as B</button></div>
+</section>
+<section class="panel">
+  <h2>Your driving</h2>
+  <label>Annual distance in km<input type="number" id="km" min="0" step="any"></label>
+  <label>Consumption<select id="method"><option value="label">Published combined rating</option><option value="mix">My city and highway split</option></select></label>
+  <label id="split" hidden>City distance · <output id="share"></output><input type="range" id="city" min="0" max="100"></label>
+  <div id="prices"></div>
+  <p class="muted">Edit the example prices in CAD. Battery vehicles always use the combined electricity rating. Plug-in hybrids use fuel mode only. Other dual-fuel models use the first listed fuel.</p>
+</section>
+</div>
+<section class="panel" id="comparison" tabindex="-1">
+  <h2 id="winner" aria-live="polite"></h2>
+  <p id="summary"></p>
+  <div id="bars"></div>
+  <div class="grid" id="pair"></div>
+  <div class="actions"><button id="download">Download costs CSV</button><a id="pairlink">Link to this vehicle pair</a></div>
+  <p class="muted">The link contains the two EPA IDs. Your distance and prices stay here. The CSV includes assumptions.</p>
+</section>
+<section class="panel">
+  <h2>U.S. recall campaigns</h2>
+  <p>Choose a car above, or enter any U.S. make, model and year. Trim names can differ across catalogues. Try the base model if a detailed name finds nothing.</p>
+  <div class="actions"><button id="rec-a" class="secondary">Use A</button><button id="rec-b" class="secondary">Use B</button></div>
+  <form id="recall"><div class="thirds">
+  <label>Make<input id="make" required maxlength="85"></label>
+  <label>Model<input id="model" required maxlength="100"></label>
+  <label>Model year<input id="ry" pattern="[0-9]{4}" inputmode="numeric" required></label>
+  </div>
+  <p class="muted">Search sends only these three fields to NHTSA. Leave out personal details and VINs.</p>
+  <button id="lookup">Search U.S. recalls</button>
+  </form>
+  <p id="feedback" role="status"></p>
+  <p>Model results do not establish whether a particular car is affected or a repair is outstanding. <a href="https://www.nhtsa.gov/recalls" referrerpolicy="no-referrer">Check a VIN directly at NHTSA</a> · <a href="/recallradar/">Canadian recall search</a></p>
+  <div id="campaigns"></div>
+</section>
+</div>
+<section class="panel">
+<h2>What the ratings mean</h2>
+<p>These are U.S. test configurations. Canadian trim names and test results can differ. A U.S. gallon is 3.785411784 litres and a mile is 1.609344 kilometres. Divide 235.215 by U.S. MPG to estimate litres per 100 km. At 35 MPG, that is about 6.72 L/100 km. At $1.70 per litre and 20,000 km, that works out to roughly $2,285 a year.</p>
+<p>For a custom driving split we convert city and highway ratings separately before weighting by distance. Electric ratings use kWh per 100 miles divided by 1.609344. MPGe is an energy equivalence and is never used as litres. Hydrogen, compressed natural gas and incomplete ratings are excluded.</p>
+<p>Prices are examples. Costs cover energy only. For purchase and resale scenarios with Canadian models, use the <a href="../">Canadian calculator</a>.</p>
+<p>U.S. EPA and Department of Energy · <a href="https://www.fueleconomy.gov/feg/download.shtml">FuelEconomy.gov ratings and revisions</a> · <a id="csvsource">Catalogue source file</a> · <a href="https://www.nhtsa.gov/nhtsa-datasets-and-apis">NHTSA datasets</a>.</p>
+</section>
+</main>
+<footer><span>Car Bench · By Jeffrey Dyer</span><a href="https://coolcode.ca/report/?tool=carbench">Report an issue</a></footer>
+</body></html>

@@ -1,0 +1,17 @@
+main{overflow-wrap:anywhere;line-height:1.5}
+.grid>*,.thirds>*{min-width:0}
+#source{color:var(--muted)}
+#list{padding:4px}
+#list option{padding:5px;white-space:normal;border-bottom:1px solid var(--line)}
+#variant{font-weight:600}
+#more{margin-top:8px}
+#km,#prices input,#city{margin-top:4px;accent-color:var(--accent)}
+.line{margin-block:18px;font-weight:650;font-variant-numeric:tabular-nums}
+.line:nth-child(2) i{background:#4364a2}
+#pair article{border-top:3px solid var(--accent)}
+#pair article+article{border-color:#4364a2}
+.metric-value{font-size:1.65rem;font-weight:750;letter-spacing:-.04em;margin:8px 0}
+#comparison{scroll-margin-top:4rem}
+.actions{align-items:center}
+#campaigns summary{padding:.6rem;background:var(--paper)}
+@media(max-width:760px){.grid,.thirds{gap:5px}input,select{font-size:16px}.panel{padding:15px}.actions button{padding:10px}}
