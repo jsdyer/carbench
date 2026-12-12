@@ -40,8 +40,11 @@ jobs:
         if: github.event_name != 'pull_request'
         run: |
           if ! python3 scripts/us.py; then
-            echo "::warning::FuelEconomy.gov refresh failed. Keeping the last validated U.S. ratings."
-            test -s web/us/ratings.json
+            echo "::warning::FuelEconomy.gov refresh failed. Checking the dated mirror if eligible."
+            if ! python3 scripts/us.py --mirror; then
+              echo "::warning::Keeping the last validated U.S. ratings."
+              test -s web/us/ratings.json
+            fi
           fi
       - name: Save validated ratings
         if: steps.refresh.outcome == 'success' || steps.american.outcome == 'success'

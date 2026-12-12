@@ -53,6 +53,13 @@ def build(root=ROOT):
     with tempfile.TemporaryDirectory(prefix="coolcode-tool-") as temporary:
         stage = Path(temporary) / "site"
         shutil.copytree(web, stage)
+        # Never refresh the watchdog clock by rebuilding an older capture.
+        catalogue = json.loads((stage / "us/ratings.json").read_text(encoding="utf-8"))
+        status = {key: catalogue[key] for key in ("checked", "modified", "source", "sha256")}
+        status["count"] = len(catalogue["vehicles"])
+        year_index = catalogue["fields"].index("year")
+        status["latestYear"] = max(record[year_index] for record in catalogue["vehicles"])
+        (stage / "us/status.json").write_text(json.dumps(status, indent=2) + "\n", encoding="utf-8")
         index = stage / "index.html"
         page = index.read_text(encoding="utf-8")
         for token, key in {"TITLE": "title", "DESCRIPTION": "description", "TOOL_ID": "id", "SOURCE_URL": "source"}.items():

@@ -68,6 +68,8 @@ def parse(data, delimiter):
 
 def collect(mirror):
     if mirror:
+        if OUTPUT.exists() and json.loads(OUTPUT.read_text())["source"]==DIRECT:
+            raise ValueError("Keeping the previous direct EPA record")
         meta=json.loads(get(MIRROR)[0])["metas"]["default"]
         if meta["license"]!="Public domain" or "fueleconomy.gov" not in meta["references"]:
             raise ValueError("Recheck mirror attribution")
@@ -92,7 +94,7 @@ def collect(mirror):
     if OUTPUT.exists():
         old=json.loads(OUTPUT.read_text())
         if (len(records)<len(old["vehicles"])*.98 or max(years)<max(r[1] for r in old["vehicles"])
-                or mirror and old["source"]==DIRECT):
+                or mirror and old.get("modified") and modified<old["modified"]):
             raise ValueError("Refusing to replace more complete US coverage")
     result={"fields":FIELDS, "source":EXPORT if mirror else DIRECT,"modified":modified,
             "checked":datetime.now(timezone.utc).isoformat(timespec="seconds"),

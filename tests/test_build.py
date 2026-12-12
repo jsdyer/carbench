@@ -48,6 +48,15 @@ class BuildTests(unittest.TestCase):
                 self.assertEqual(f'https://coolcode.ca/report/?tool={slug}' in page, enabled)
                 self.assertNotIn("{{", page)
 
+    def test_us_watchdog_uses_retrieval_time_and_validated_rows(self):
+        source = json.loads((self.root / "web/us/ratings.json").read_text())
+        build(self.root)
+        status = json.loads((self.root / "dist/us/status.json").read_text())
+        for key in ["checked", "modified", "source", "sha256"]:
+            self.assertEqual(source[key], status[key])
+        self.assertEqual(status["count"], len(source["vehicles"]))
+        self.assertGreaterEqual(status["latestYear"], 2024)
+
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")
         with self.assertRaises(ValueError): metadata(self.root)
