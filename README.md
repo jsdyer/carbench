@@ -4,6 +4,8 @@ Compare Canadian vehicle energy and ownership scenarios using real NRCan fuel-co
 
 <!-- coolcode:guide -->
 Under Canadian ratings, choose a model year and search any make, model or class. Compare up to three variants. Enter annual kilometres, city driving share, local fuel prices and home/public charging costs. Plug-in hybrids include both electricity and any reported fuel use in charged mode. Add each vehicle's purchase price, expected resale and annual insurance/maintenance to compare an ownership period. Prices begin as editable examples; purchase and other costs begin at zero. Explicitly saved comparisons preserve original source records and capture dates. CSV exports include assumptions. The U.S. ratings tab compares two EPA vehicles in metric units with local prices. Adjust city share, share a vehicle pair or request U.S. recall campaigns by make, model and year.
+
+To price one trip, select two Canadian vehicles that use the same grade of regular gasoline, premium gasoline or diesel. Choose **Compare this trip in Fuel Window** to use their latest published combined ratings. Your driving mix, multiplier and personal costs stay in Car Bench. Electric, plug-in and E85 vehicles remain in the ownership comparison.
 <!-- /coolcode:guide -->
 
 ## Sources and coverage
@@ -27,6 +29,8 @@ The optional [NHTSA lookup](https://www.nhtsa.gov/nhtsa-datasets-and-apis) reque
 Fuel litres = annual kilometres / 100 × city/highway-weighted L/100km. Electric use = applicable kilometres / 100 × combined kWh/100km. PHEV charged-mode distance is an explicit assumption and includes its reported simultaneous fuel component; the other distance uses gasoline-mode ratings. Public charging prices are weighted by the share of charging energy. A sensitivity multiplier applies to consumption without claiming to model weather. Annual costs combine energy and visitor-entered other costs; period totals add purchase, subtract resale and multiply annual running costs. Financing, changing energy prices and emissions calculations are excluded.
 
 ## Expand or customize
+
+The optional Fuel Window link uses each public Canadian variant’s year and ID in a URL fragment. Fuel Window requests the matching public year files and verifies both vehicles again. These links can stop working if a variant disappears. They never transfer saved comparison records. For additional grades, update `tripPairs` in `web/model.mjs` and the grade mapping in Fuel Window’s `web/vehicle-model.mjs` together after confirming equivalent price coverage. Run the checks below for both projects and publish Fuel Window before Car Bench.
 
 Add resource IDs and their `fuel`, `electric` or `plugin` schema kind to `config/sources.json`, then run `python3 scripts/refresh.py`. Schema changes must be handled and tested explicitly. Do not substitute original two-cycle pre-2015 ratings into the same comparison. Update the README coverage when adding years. Run the Pages workflow manually to collect and publish; scheduled checks run monthly. No API keys are required.
 

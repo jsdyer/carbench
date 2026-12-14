@@ -5,3 +5,21 @@ export function ownership(v,s,c){const e=energy(v,s),years=valid(s.years,'owners
 export function label(v){return`${v.year} ${v.make} ${v.model}${v.engine?' · '+v.engine+'L':''} · ${v.transmission} · ${fuelNames[v.fuel]||v.fuel}`;}
 export function filterVehicles(rows,{query='',kind=''}={}){const q=query.toLowerCase().trim();return rows.filter(r=>(!kind||r.kind===kind)&&(!q||[r.make,r.model,r.class,r.transmission,r.engine].join(' ').toLowerCase().includes(q)))}
 export function csvCell(v){let text=String(v??'');if(/^[=+\-@\t\r]/.test(text))text="'"+text;return '"'+text.replaceAll('"','""')+'"';}
+
+// A fragment identifies public variants without sharing saved costs or driving assumptions.
+export function tripPairs(vehicles) {
+  const eligible = vehicles.filter(v =>
+    v.kind === 'fuel' && ['X','Z','D'].includes(v.fuel) &&
+    Number.isFinite(v.combined) && v.combined > 0 &&
+    /^\d{4}$/.test(v.year) && /^[a-f0-9]{16}$/.test(v.id)
+  );
+  const pairs = [];
+  eligible.forEach((first, index) => {
+    for (const second of eligible.slice(index + 1)) {
+      if (first.fuel !== second.fuel || first.id === second.id) continue;
+      const refs = [first, second].map(v => `${v.year}.${v.id}`).join(',');
+      pairs.push({ first, second, href: '../fuelwindow/#cars=' + refs });
+    }
+  });
+  return pairs;
+}
