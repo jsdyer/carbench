@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 565 262" fill="none" aria-hidden="true">
+ <defs>
+  <g id="tire">
+   <circle r="32" fill="#12181f"/><circle r="24" fill="#e4e9e3"/><circle r="19" fill="#374450"/>
+   <g stroke="#ecf0ed" stroke-width="4"><path d="M0-20V20M-20 0H20M-14-14L14 14M14-14L-14 14"/></g>
+   <circle r="7" fill="#151b22" stroke="#e4e9e3" stroke-width="3"/>
+  </g>
+  <path id="speed" d="M0 0H78M95 0H212M33 10H115M127 10H168" stroke-width="3"/>
+ </defs>
+ <path fill="#f6c419" d="M98 0h141L87 262H0v-95zm159 0h25L130 262h-25zm43 0h8L156 262h-8z"/>
+ <path fill="#fff3b7" d="M380 0h163L389 262H226z"/>
+ <path fill="#1d232b" d="M0 143h565v119H0z"/>
+ <path stroke="#596068" stroke-width="2" d="M0 157h565M0 247h565"/>
+ <path stroke="white" stroke-width="6" stroke-dasharray="69 27" d="M0 172h565"/>
+ <use href="#speed" x="-35" y="98" stroke="#fff9da"/>
+ <use href="#speed" x="407" y="212" stroke="#929ca0"/>
+ <g transform="translate(130 0)">
+  <ellipse cx="202" cy="145" rx="195" ry="7" fill="#10161b"/>
+  <path d="M13 113l13-37 61-9 53-34q16-10 41-10h50q32 0 106 49l54 15 13 12 4 27-17 6H16l-9-12z" fill="#278182" stroke="#192632" stroke-width="4"/>
+  <path d="M19 95L32 78l60-7h232l54 13-218 4-36 7z" fill="#52d5c6"/>
+  <path d="M48 72l48-8 53-33 64-4 42 7 84 40" stroke="#f2fff4" stroke-width="5"/>
+  <path d="M100 66l48-30 29-5h39l-2 35zM228 31q31-1 95 39l-94-4z" fill="#172937"/>
+  <path d="M166 36l-27 26h25l25-26zm39 1l-24 25h10l21-25zm37 0l26 26h19z" fill="#596976"/>
+  <path d="M18 113h376l-1 16H16z" fill="#173744"/>
+  <path d="M116 99h178m-176 17h168" stroke="#6bd8c8" stroke-width="2"/>
+  <path d="M125 79h14m93 0h14" stroke="#1d303d" stroke-width="4"/>
+  <path d="M23 82l29 6-5 8H18z" fill="#fa4732"/><path d="M350 86l43 4 7 13-32-5z" fill="#faffd6"/>
+  <path d="M377 119h29" stroke="#91f9d6" stroke-width="5"/>
+  <use href="#tire" x="80" y="114"/><use href="#tire" x="331" y="114"/>
+ </g>
+ <g transform="translate(3 88)">
+  <ellipse cx="200" cy="145" rx="190" ry="8" fill="#0f1419"/>
+  <path d="M6 107l7-26 68-21 56-27 99 2 75 39 61 9 18 13 3 36H28L6 121Z" stroke="#18202a" stroke-width="4" fill="#ec4721"/>
+  <path d="M8 114h382v16H22z" fill="#992b22"/>
+  <path d="M25 79L84 64l45-27h111l77 38 54 10-88 2-19-4H17z" fill="#ff8863"/>
+  <path d="M102 66l37-28h94l65 34z" fill="#192632"/>
+  <path d="M142 41l-26 23h24l23-23zm40 0l-23 23h10l22-23zm41 0l25 27h27l-48-27z" fill="#4b5d69"/>
+  <path d="M190 36l-9 36" stroke="#ed512c" stroke-width="10"/>
+  <path d="M108 108h178M112 117h176" stroke="#ffc749" stroke-width="4"/>
+  <path d="M195 83h19" stroke="#431f23" stroke-width="4"/>
+  <path d="M357 91h31l1 12h-25zM4 114h20v7H4zM367 116h31v8h-31z" fill="#fff6d2"/>
+  <path d="M8 90h23v11H7z" fill="#93261f"/>
+  <path d="M10 79l-6-7h60l-8 7zM276 64l15-6 5 3-4 8z" fill="#192632"/>
+  <use href="#tire" x="72" y="114"/><use href="#tire" x="326" y="114"/>
+ </g>
+</svg>

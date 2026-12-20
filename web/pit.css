@@ -1,0 +1,78 @@
+/* Car Bench, Canadian catalogue */
+:root { --ink:#1d232b; --paper:#e9eceb; --accent:#125855; --warm:#ffdc46; --muted:#495662; --line:#c7cecf; }
+header,nav.tabs,main { padding-block: .8rem 0; }
+nav.tabs { gap:0; }
+nav.tabs a { border-radius:0; padding:.65rem .95rem; }
+nav.tabs a[aria-current] { background:var(--ink); }
+main { padding-bottom:3rem; padding-top:0; }
+.hero { display:grid; grid-template-columns: 1.05fr 1fr; margin:0; padding:0; background:var(--warm); border:0; }
+.bodywork { padding:clamp(1.25rem,2.5vw,2.25rem); align-self:center; }
+.hero::after { content:""; background:url(./motors.svg) center / 100% auto no-repeat; align-self:center; aspect-ratio:565/262; }
+.hero h1 { font-size:clamp(2rem,3.6vw,3.3rem); line-height:1; font-weight:900; text-wrap:balance; letter-spacing:-.055em; margin:.6rem 0; }
+.hero .eyebrow { margin:0; font: bold .83rem ui-monospace,monospace; color:var(--ink); letter-spacing:.17em; }
+.hero .eyebrow::before { content:""; display:inline-block; width:3.25rem; height:.7rem; margin-right:.6rem; background:repeating-linear-gradient(115deg,transparent 0 5px, var(--ink) 5px 10px); }
+.hero .intro,.hero .case-description { font-size:1rem; color:var(--ink); line-height:1.48; margin:.7rem 0; max-width:55ch; }
+.case-description + .task-links { margin-top:.5rem; }
+body[data-use-case="electric-car-ratings"] .intro { display:none; }
+.task-links { margin:.9rem 0 0; font-size:.89rem; }
+#capture { background:var(--ink); color:white; font-size:.9rem; padding:.7rem 1.5rem; margin:0; font-variant-numeric:tabular-nums; }
+.panel { border-radius:0; border:none; }
+h2 { margin:0; font-weight:830; line-height:1.19; font-size:clamp(1.3rem,2.3vw,1.75rem); }
+h2, #query, .panel[id] { scroll-margin-block:1.25rem; }
+input,select,button { border-radius:4px; min-height:44px; border-color:#7b888c; }
+main :where(button,input,select,a,summary):focus-visible { outline:3px solid #0867c3; outline-offset:3px; }
+#vehicles { grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr)); gap:0; border-block-end:1px solid var(--line); }
+#vehicles article { border:none; border-top:1px solid var(--line); border-radius:0; display:flex; flex-direction:column; padding:1rem 1.25rem 1rem 0; overflow-wrap:anywhere; }
+#vehicles article p { margin:.1rem 0 .75rem; font-size:.91rem; }
+#vehicles button { margin-top:auto; align-self:start; }
+#vehicles article:has(button:disabled.added) { background:#fff7d3; }
+#vehicles article:is(:hover,:focus-within) h3 {color:var(--accent)}
+#more { margin-top:1rem; }
+#searchStatus { margin:0; }
+#shortlist { background:var(--ink); color:white; padding:.75rem 1rem; margin-top:1rem; line-height:1.5; }
+#shortlist .rack { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1.25rem; }
+#shortlist a { color:var(--warm); text-underline-offset:.23rem; padding:.25rem 0; font-weight:650; font-size:.93rem; }
+#slot-count { margin-right:auto; }
+#choices>div { display:grid; grid-template-columns:1fr auto auto; align-items:center; gap:.2rem 1.2rem; border-top:1px solid #53616f; margin-top:.3rem; padding-top:.3rem; font-size:.95rem; }
+#choices button { background:none; border:1px solid #728292; font-size:.85rem; padding:.5rem .8rem; }
+#choices button:hover { background:#3a4551; }
+#choices b, .metric strong { font-variant-numeric:tabular-nums; }
+#choices b { color:#93edd4; }
+#choices p { margin:.25rem 0; font-size:.86rem; color:#d2dae0; }
+#summary { border-left:6px solid var(--warm); }
+#selected .panel { border-top:5px solid var(--accent); }
+#selected h3 { margin:0; }
+#selected .metric:first-child strong { color:var(--accent); }
+#selected button { margin-top:1rem; }
+#vehicles button.added { background:#eef7ef; color:var(--accent); opacity:1; border-color:currentColor; }
+@media(max-width:760px) {
+  main,header,nav.tabs { padding-inline:12px; }
+  nav.tabs a { font-size:.83rem; padding-inline:.65rem; }
+  .hero { grid-template-columns:100%; }
+  .bodywork { padding:1.1rem 1rem .35rem; }
+  .hero::after { width:100%; max-width:410px; justify-self:end; }
+  .hero h1 { font-size:clamp(1.82rem,8vw,2.5rem); }
+  #capture { padding:.7rem 1rem; font-size:.83rem; }
+  .thirds { gap:0; }
+  .panel { padding:1.1rem .95rem; }
+  #choices>div { grid-template-columns:1fr auto; gap:.4rem; padding-block:.6rem; }
+  #choices button { grid-area:1/2/3/3; padding-inline:.5rem; }
+  #choices span { overflow-wrap:anywhere; }
+  #shortlist .rack { gap:.3rem 1.1rem; }
+  #slot-count { width:100%; }
+  #vehicles article { padding-inline:0; }
+}
+
+#capture { padding:.55rem 1rem; background:#eef2f3; color:var(--muted); font-size:.83rem; }
+@media(max-width:760px){
+  .hero::after { max-width: min(100%,310px); }
+  .task-links { font-size:.86rem; gap:.45rem .8rem; margin-block:.5rem; }
+  main .panel:first-of-type .thirds { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:.65rem; }
+  main .panel:first-of-type .thirds > :first-child { grid-column:1/-1; }
+  main .panel:first-of-type .thirds > div { display:flex; flex-direction:column; justify-content:end; }
+  main .panel:first-of-type .thirds label { margin-top:.65rem; }
+  main .panel:first-of-type select { padding-inline:.4rem; }
+}
+@media(max-width:480px){
+  main .panel:first-of-type .thirds { grid-template-columns:100%; }
+}

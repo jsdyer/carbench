@@ -35,7 +35,10 @@ def main():
                 page.locator('#query').fill('Toyota')
                 page.get_by_role('button',name='Compare',exact=True).first.click()
                 assert 'Energy per year' in page.locator('#selected').inner_text()
+                assert '1 of 3' in page.locator('#slot-count').inner_text()
+                assert page.locator('#choices b').inner_text() == page.locator('#result-0 strong').first.inner_text()
                 page.locator('#km').fill('0')
+                assert page.locator('#choices b').inner_text() == '$0'
                 assert '$0' in page.locator('#result-0').inner_text()
                 page.locator('#save').click()
                 page.reload()
@@ -44,13 +47,16 @@ def main():
                 assert page.locator('#selected section').count()==1
                 page.locator('#km').fill('-1')
                 assert page.locator('#error').is_visible()
+                assert page.locator('#choices b').inner_text() == '—'
                 page.locator('#km').fill('20000')
                 page.screenshot(path=str(screenshots / "desktop.png"), full_page=True)
                 page.set_viewport_size({"width": 390, "height": 844})
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
                 assert not errors, errors
-                page.locator('#selected button').first.click()
+                page.locator('#choices button').first.click()
+                assert page.locator('#selected section').count()==0
+                assert '0 of 3' in page.locator('#slot-count').inner_text()
                 page.locator('#year').select_option('2025')
                 page.locator('#query').fill('Corolla Cross')
                 page.locator('#vehicles article').filter(has_text='2025 Toyota Corolla Cross Hybrid').first.wait_for()

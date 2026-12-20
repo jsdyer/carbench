@@ -45,3 +45,7 @@ Run `node --test tests/*.test.mjs`, `python3 -m unittest discover -s tests -v`, 
 ## Ready-to-use example
 
 [Electric Car Energy Costs in Canada](https://coolcode.ca/carbench/electric-car-ratings.html) opens this scenario in the same tool. See the annual electricity cost for a battery electric vehicle from the published Canadian ratings. The example uses 20,000 km a year. Change the vehicle, distance or charging prices to compare your own costs.
+
+### Shortlist
+
+Choose up to three vehicles across model years. The shortlist shows each vehicle’s annual energy estimate in CAD using the same distance and prices as the full comparison. Invalid inputs clear estimates. Use **Driving costs** to replace example rates and **Full comparison** to add purchase, resale and other expenses. The shortlist uses the existing on-device comparison and adds no new saved data.
