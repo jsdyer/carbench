@@ -12,6 +12,7 @@ function link(text,url) {
   const a=el('a',text); a.href=url; a.referrerPolicy='no-referrer'; return a;
 }
 const num=n=>n.toLocaleString('en-CA',{maximumFractionDigits:2});
+const unitPrice=n=>n.toLocaleString('en-CA',{maximumFractionDigits:5});
 const cad=n=>n.toLocaleString('en-CA',{currency:'CAD',style:'currency'});
 const label=c=>[c.year,c.make,c.model].join(' ');
 const spec=c=>[c.fueltype1,c.displ&&c.displ+' L',c.trany,c.drive,'EPA #'+c.id].filter(Boolean).join(' · ');
@@ -23,6 +24,16 @@ function details(){
   const car=lookup.get(byId('list').value);
   byId('variant').textContent=car?spec(car):'Try a different name or clear the year.';
   byId('set-a').disabled=byId('set-b').disabled=!car;
+  const preview=byId('preview');
+  preview.textContent='';
+  if(!car)return;
+  try {
+    const km=byId('km').valueAsNumber;
+    const city=byId('method').value==='mix'?byId('city').valueAsNumber:null;
+    const v=cost(car,km,prices[car.fueltype1],city);
+    preview.textContent=cad(v.annual)+' CAD/year at $'+unitPrice(prices[car.fueltype1])+'/'+v.unit+
+      (car.fueltype2?' · first fuel only':'');
+  } catch(error){preview.textContent=error.message;}
 }
 function filter(reset=true) {
   if(reset)limit=settings.pageSize;
@@ -38,6 +49,7 @@ function filter(reset=true) {
 }
 
 function drive(){
+  details();
   const km=byId('km').valueAsNumber;
   const custom=byId('method').value==='mix';
   const city=byId('city').valueAsNumber;
@@ -58,7 +70,9 @@ function drive(){
   const peak=Math.max(...costs.map(c=>c.annual));
   byId('winner').textContent=Math.abs(delta)<.005?'Equal annual energy costs':
     letters[delta>0?0:1]+' costs '+cad(Math.abs(delta))+' less per year';
-  byId('summary').textContent=num(km)+' km per year · CAD · '+
+  const changed=pair.some(c=>prices[c.fueltype1]!==settings.prices[c.fueltype1]);
+  byId('summary').textContent=num(km)+' km/year · CAD · '+(changed?'edited prices':'example prices')+
+    (pair.some(c=>c.fueltype2)?' · first fuel only':'')+' · '+
     (custom&&costs.some(v=>!v.electric)?city+'% city and '+(100-city)+'% highway for liquid fuels':'Combined ratings');
   exportRows=[['Choice','EPA ID','Year','Make','Model','Drive','Transmission','First fuel','Second fuel',
     'Rating basis','Combined US MPG or MPGe','Annual km','CAD per unit','Unit','Units per 100 km','Annual units',
@@ -72,8 +86,9 @@ function drive(){
     const card=el('article');
     const basis=v.electric?'Combined electric':(custom?city+'% city':'Combined')+(c.fueltype2?' · first fuel mode':'');
     card.append(el('h3',letters[i]+' · '+label(c)),el('div',spec(c),'muted'),
-      el('p',num(v.rate)+' '+v.unit+'/100 km','metric-value'),
-      el('p',num(v.use)+' '+v.unit+'/year at $'+num(price)+' per '+v.unit),
+      el('p',cad(v.annual)+' CAD/year','metric-value'),
+      el('p',num(v.rate)+' '+v.unit+'/100 km'),
+      el('p',num(v.use)+' '+v.unit+'/year at $'+unitPrice(price)+' per '+v.unit),
       el('p',basis+' · '+cad(v.annual/12)+' per month'),
       el('p',v.electric?num(c.combe)+' kWh/100 mi · '+c.comb08+' combined MPGe':
         c.comb08+' combined U.S. MPG · '+c.city08+' city · '+c.highway08+' highway'),
@@ -165,7 +180,7 @@ async function start(){
   rows=unpack(edition);
   lookup=new Map(rows.map(r=>[r.id,r]));
   const years=[...new Set(rows.map(c=>c.year))];
-  byId('source').textContent=num(rows.length)+' configurations · '+years.at(-1)+'–'+years[0]+
+  byId('source').textContent=num(rows.length)+' U.S. variants · '+years.at(-1)+'–'+years[0]+
     ' · '+(edition.source.includes('opendatasoft')?'EPA via OpenDataSoft':'FuelEconomy.gov')+
     (edition.modified?' · file dated '+edition.modified.slice(0,10):'')+' · checked '+edition.checked.slice(0,10);
   byId('csvsource').href=edition.source;

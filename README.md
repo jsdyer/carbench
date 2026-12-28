@@ -46,6 +46,12 @@ Run `node --test tests/*.test.mjs`, `python3 -m unittest discover -s tests -v`, 
 
 [Electric Car Energy Costs in Canada](https://coolcode.ca/carbench/electric-car-ratings.html) opens this scenario in the same tool. See the annual electricity cost for a battery electric vehicle from the published Canadian ratings. The example uses 20,000 km a year. Change the vehicle, distance or charging prices to compare your own costs.
 
+### Search and vehicle links
+
+Each Canadian match shows an annual energy estimate as you type. The estimate uses the same calculation as the shortlist, including distance, prices and the charging mix. Use **Prices & km** to change the example assumptions. Select a **Vehicle link** to share one Canadian rating by model year and variant ID. A fresh visit uses the example prices. Vehicle links never contain driving inputs or saved comparisons. A missing variant is identified before showing alternatives.
+
+The U.S. pair link opens with both annual amounts and their difference. **Change vehicles** shows a preview for the highlighted model before replacing either choice. The linked records use the latest saved ratings, so a particular configuration can disappear after a source update.
+
 ### Shortlist
 
-Choose up to three vehicles across model years. The shortlist shows each vehicle’s annual energy estimate in CAD using the same distance and prices as the full comparison. Invalid inputs clear estimates. Use **Driving costs** to replace example rates and **Full comparison** to add purchase, resale and other expenses. The shortlist uses the existing on-device comparison and adds no new saved data.
+Choose up to three vehicles across model years. The shortlist shows each vehicle’s annual energy estimate in CAD using the same distance and prices as the full comparison. Invalid inputs clear estimates. Use **Prices & km** to replace example rates and **Ownership** to add purchase, resale and other expenses. The shortlist uses the existing on-device comparison and adds no new saved data.

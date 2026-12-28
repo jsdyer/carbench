@@ -15,3 +15,30 @@ main{overflow-wrap:anywhere;line-height:1.5}
 .actions{align-items:center}
 #campaigns summary{padding:.6rem;background:var(--paper)}
 @media(max-width:760px){.grid,.thirds{gap:5px}input,select{font-size:16px}.panel{padding:15px}.actions button{padding:10px}}
+header, nav.tabs, main { padding-block:.7rem 0; }
+h1 { font-size:clamp(1.55rem,3.25vw,2.4rem); margin:.35rem 0; line-height:1.08; }
+#source { font-size:.83rem; margin:.5rem 0 .8rem; }
+#comparison { background:#192935; color:white; border-radius:6px; padding:1.3rem; margin:0; }
+#winner { color:#ffe168; font-size:clamp(1.23rem,2.7vw,2rem); margin:0; line-height:1.15; }
+#summary { margin:.4rem 0; font-size:.92rem; }
+#bars .line { margin:.8rem 0; line-height:1.3; }
+#bars .bar { height:8px; background:#3d5568; }
+#bars .line:first-child i { background:#56dabc; }
+#bars .line:nth-child(2) i { background:#a6c8ff; }
+.shortcuts { display:flex; gap:.2rem 1rem; flex-wrap:wrap; }
+.shortcuts a { color:white; font-weight:600; text-underline-offset:.23rem; padding:.42rem 0; font-size:.91rem; }
+#examples { margin:.8rem 0; }
+#picks, #rates, #pair { scroll-margin-top:4rem; }
+#desk h2 { margin-top:0; }
+#preview { color:var(--accent); font-size:1.1rem; font-weight:730; }
+#pair article { padding-right:1rem; }
+#pair article p { margin:.6rem 0; }
+@media(max-width:760px) {
+  header, nav.tabs, main { padding-inline:12px; }
+  #comparison { padding:.9rem; }
+  #examples button { font-size:.87rem; padding:.6rem; }
+  #examples { gap:.4rem; }
+  #picks h2 { font-size:1.23rem; margin-bottom:0; }
+  #picks label { margin-top:.5rem; }
+  .shortcuts { gap:0 .75rem; }
+}

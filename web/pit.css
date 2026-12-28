@@ -5,10 +5,10 @@ nav.tabs { gap:0; }
 nav.tabs a { border-radius:0; padding:.65rem .95rem; }
 nav.tabs a[aria-current] { background:var(--ink); }
 main { padding-bottom:3rem; padding-top:0; }
-.hero { display:grid; grid-template-columns: 1.05fr 1fr; margin:0; padding:0; background:var(--warm); border:0; }
-.bodywork { padding:clamp(1.25rem,2.5vw,2.25rem); align-self:center; }
+.hero { display:grid; grid-template-columns: 1fr min(28%, 260px); margin:0; padding:0; background:var(--warm); border:0; }
+.bodywork { padding:1rem 1.4rem; align-self:center; }
 .hero::after { content:""; background:url(./motors.svg) center / 100% auto no-repeat; align-self:center; aspect-ratio:565/262; }
-.hero h1 { font-size:clamp(2rem,3.6vw,3.3rem); line-height:1; font-weight:900; text-wrap:balance; letter-spacing:-.055em; margin:.6rem 0; }
+.hero h1 { font-size:clamp(1.67rem,3vw,2.7rem); line-height:1; font-weight:900; text-wrap:balance; letter-spacing:-.055em; margin:.6rem 0; }
 .hero .eyebrow { margin:0; font: bold .83rem ui-monospace,monospace; color:var(--ink); letter-spacing:.17em; }
 .hero .eyebrow::before { content:""; display:inline-block; width:3.25rem; height:.7rem; margin-right:.6rem; background:repeating-linear-gradient(115deg,transparent 0 5px, var(--ink) 5px 10px); }
 .hero .intro,.hero .case-description { font-size:1rem; color:var(--ink); line-height:1.48; margin:.7rem 0; max-width:55ch; }
@@ -48,10 +48,10 @@ main :where(button,input,select,a,summary):focus-visible { outline:3px solid #08
 @media(max-width:760px) {
   main,header,nav.tabs { padding-inline:12px; }
   nav.tabs a { font-size:.83rem; padding-inline:.65rem; }
-  .hero { grid-template-columns:100%; }
-  .bodywork { padding:1.1rem 1rem .35rem; }
+  .hero { grid-template-columns:minmax(0, 1fr) 24%; }
+  .bodywork { padding:.8rem .3rem .8rem .9rem; }
   .hero::after { width:100%; max-width:410px; justify-self:end; }
-  .hero h1 { font-size:clamp(1.82rem,8vw,2.5rem); }
+  .hero h1 { font-size:clamp(1.32rem,5.9vw,1.8rem); margin:.4rem 0 0; }
   #capture { padding:.7rem 1rem; font-size:.83rem; }
   .thirds { gap:0; }
   .panel { padding:1.1rem .95rem; }
@@ -59,7 +59,7 @@ main :where(button,input,select,a,summary):focus-visible { outline:3px solid #08
   #choices button { grid-area:1/2/3/3; padding-inline:.5rem; }
   #choices span { overflow-wrap:anywhere; }
   #shortlist .rack { gap:.3rem 1.1rem; }
-  #slot-count { width:100%; }
+  #slot-count { font-size:.87rem; }
   #vehicles article { padding-inline:0; }
 }
 
@@ -73,6 +73,37 @@ main :where(button,input,select,a,summary):focus-visible { outline:3px solid #08
   main .panel:first-of-type .thirds label { margin-top:.65rem; }
   main .panel:first-of-type select { padding-inline:.4rem; }
 }
-@media(max-width:480px){
-  main .panel:first-of-type .thirds { grid-template-columns:100%; }
+
+#finder { padding-top:.2rem; }
+#finder input, #finder select { font-size:1rem; }
+#shortlist { margin-top:.8rem; padding:.5rem .85rem; }
+#shortlist:focus { outline:3px solid var(--accent); outline-offset:2px; }
+#record-note { margin:.6rem 0 0; font-size:.9rem; }
+.catalogue, .annual, .record-actions { display:flex; align-items:center; flex-wrap:wrap; gap:.3rem .9rem; }
+.catalogue { justify-content:space-between; padding:.5rem 0; }
+#capture, #searchStatus { font-size:.83rem; line-height:1.35; padding:0; background:none; }
+#searchStatus { font-weight:700; color:var(--ink); }
+#vehicles .annual { color:var(--accent); font-weight:650; gap:0 .5rem; font-size:.95rem; margin-bottom:.35rem; }
+.energy-cost { font-size:1.6rem; letter-spacing:-.04em; font-variant-numeric:tabular-nums; }
+.basis { width:100%; color:var(--ink); font-weight:540; }
+.record-actions { margin-top:auto; }
+.record-actions a { font-size:.9rem; padding:.7rem .1rem; }
+@media(max-width:760px) {
+  #finder .thirds { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #finder .thirds > div { min-width:0; }
+  #finder select { padding:.58rem .25rem; }
+  #finder #shortlist .rack { gap:0 .8rem; }
+  #slot-count:not(.sr-only) { width:100%; }
+  #shortlist a { font-size:.84rem; }
+  #shortlist { padding:.5rem .65rem; }
+  #choices p { font-size:.8rem; }
+  #vehicles article { padding: .7rem 0; }
+  #finder .catalogue { gap:.2rem .5rem; }
+  #capture, #searchStatus { font-size:.78rem; }
+}
+@media(max-width:355px) {
+  .hero { grid-template-columns:100%; }
+  .hero::after { display:none; }
+  #finder #shortlist .rack { gap:.1rem .65rem; }
+  #shortlist a { font-size:.8rem; }
 }
