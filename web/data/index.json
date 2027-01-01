@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-21T02:28:47.729363+00:00",
+  "capturedAt": "2027-01-01T10:51:56.499137+00:00",
   "dataset": "https://open.canada.ca/data/en/dataset/98f1a129-f628-4ce4-b24d-6f16bf24dd64",
   "licence": "https://open.canada.ca/en/open-government-licence-canada",
   "sources": [
@@ -29,23 +29,27 @@
     },
     {
       "id": "026e45b4-eb63-451f-b34f-d9308ea3a3d9",
-      "title": "Battery-electric vehicles 2012-2026 (2026-09-29)",
-      "url": "https://open.canada.ca/data/dataset/98f1a129-f628-4ce4-b24d-6f16bf24dd64/resource/026e45b4-eb63-451f-b34f-d9308ea3a3d9/download/my2012-2026-battery-electric-vehicles.csv",
-      "updated": "2026-09-29T21:33:51.575288",
-      "sha256": "d37f52ee8049e93b37f66ac233b037e6abe0218ef3635ef6cbddf8fb8c675f51",
-      "rows": 1250
+      "title": "Battery-electric vehicles 2012-2027 (2026-12-23)",
+      "url": "https://open.canada.ca/data/dataset/98f1a129-f628-4ce4-b24d-6f16bf24dd64/resource/026e45b4-eb63-451f-b34f-d9308ea3a3d9/download/my2012-2027-battery-electric-vehicles.csv",
+      "updated": "2026-12-23T20:14:45.998348",
+      "sha256": "f7d0843267250b7c119d115560252b8a8744de8b5ddad6e6e08aee947861f92f",
+      "rows": 1477
     },
     {
       "id": "8812228b-a6aa-4303-b3d0-66489225120d",
-      "title": "Plug-in hybrid electric vehicles 2012-2026 (2026-09-29)",
-      "url": "https://open.canada.ca/data/dataset/98f1a129-f628-4ce4-b24d-6f16bf24dd64/resource/8812228b-a6aa-4303-b3d0-66489225120d/download/my2012-2026-plug-in-hybrid-electric-vehicles.csv",
-      "updated": "2026-09-29T21:36:53.139138",
-      "sha256": "4093cb5edad631210d7957a84967566b6b1196decdfbbdc0c345dea9a78c5c8a",
-      "rows": 409
+      "title": "Plug-in hybrid electric vehicles 2012-2027 (2026-12-23)",
+      "url": "https://open.canada.ca/data/dataset/98f1a129-f628-4ce4-b24d-6f16bf24dd64/resource/8812228b-a6aa-4303-b3d0-66489225120d/download/my2012-2027-plug-in-hybrid-electric-vehicles.csv",
+      "updated": "2026-12-23T20:17:50.828962",
+      "sha256": "53c462fc362cc2b3f5a019b8dbcd15363c3d5be396cd74d7af8a0ce93aa2fcde",
+      "rows": 443
     }
   ],
-  "count": 13033,
+  "count": 13294,
   "years": [
+    {
+      "year": 2027,
+      "count": 261
+    },
     {
       "year": 2026,
       "count": 947
